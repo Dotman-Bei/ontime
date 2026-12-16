@@ -7,6 +7,7 @@ import { ErrorNet } from './messages.tsx';
 import { Pages } from './pages.tsx';
 import './theme.css';
 import './frame.css';
+import './drawing.css';
 
 const root = document.getElementById('root');
 if (root) {

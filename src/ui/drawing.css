@@ -1,0 +1,62 @@
+/*
+ * Drawing details: dotted lines and small marks on the board, guide lines with square handles on the paper,
+ * and one quarter-circle curve under a headline. Nothing else depends on this file. To drop it, remove its
+ * import from main.tsx.
+ */
+
+/* The board stays still while the paper slides over it. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='420' fill='none' stroke='%2385c093' stroke-opacity='.5'%3E%3Cpath d='M8.5 0v420M32.5 0v420M170.5 0v420M308.5 0v420M332.5 0v420' stroke-dasharray='1 5'/%3E%3Cpath d='M16 96h10M21 91v10M314 300h10M319 295v10'/%3E%3Ccircle cx='20' cy='330' r='4'/%3E%3Cpath d='M316 146h8v8h-8z'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 1100px) {
+  /* Two guide lines, each with small square handles where it meets the paper's edge. */
+  .sheet:not(.message) {
+    background:
+      linear-gradient(var(--green) 0 0) 70px 44px / 9px 9px no-repeat,
+      linear-gradient(var(--green) 0 0) calc(100% - 70px) 44px / 9px 9px no-repeat,
+      linear-gradient(var(--green) 0 0) 70px calc(100% - 28px) / 9px 9px no-repeat,
+      linear-gradient(var(--green) 0 0) calc(100% - 70px) calc(100% - 28px) / 9px 9px no-repeat,
+      linear-gradient(var(--green) 0 0) 74px 0 / 1px 100% no-repeat,
+      linear-gradient(var(--green) 0 0) calc(100% - 74px) 0 / 1px 100% no-repeat,
+      var(--sheet);
+  }
+
+  /* The both-sides boards need the whole width. */
+  .sheet:has(> .both) {
+    background: var(--sheet);
+  }
+
+  .hero {
+    position: relative;
+    z-index: 0;
+  }
+
+  /* The curve sweeps under the headline and ends on the guide line between the two columns. */
+  .hero::before,
+  .hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    bottom: -54px;
+    border: 0 solid var(--green);
+  }
+
+  .hero::before {
+    top: 66%;
+    left: -28px;
+    width: calc(50% + 28px);
+    border-bottom-width: 1px;
+    border-bottom-right-radius: 100%;
+  }
+
+  .hero::after {
+    top: -48px;
+    left: 50%;
+    border-left-width: 1px;
+  }
+}
