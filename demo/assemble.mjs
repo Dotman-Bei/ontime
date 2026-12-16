@@ -73,7 +73,12 @@ const [opening] = chain('S7', 0.4);
 const rest = voice.S7.slice(1);
 let time = RETURNS.first - s7from + 0.4;
 const s7lines = [opening, ...rest.map((line) => {
-  if (line.text.startsWith('And there')) time = Math.max(time, RETURNS.second - s7from + 0.4);
+  // A breath after the point about Fiber, then the remark about approval, well before the second return.
+  if (line.text.startsWith('Nobody had')) time += 1.7;
+  if (line.text.startsWith('And there')) {
+    if (time - 0.3 > RETURNS.second - s7from - 1.5) throw new Error('S7: the voice runs into the second return');
+    time = Math.max(time, RETURNS.second - s7from + 0.4);
+  }
   const placed = { ...line, start: time };
   time += line.seconds + 0.3;
   return placed;
