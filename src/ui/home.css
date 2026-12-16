@@ -1,0 +1,44 @@
+.home__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home > section {
+  margin-top: var(--section);
+}
+
+.home__boards {
+  display: grid;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.home__boards > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  gap: 6px;
+}
+
+.home__boards .ticket {
+  margin-top: 8px;
+}
+
+.home__steps {
+  margin-top: 24px;
+}
+
+.home__more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+}
+
+@media (min-width: 1000px) {
+  .home__boards {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+}
