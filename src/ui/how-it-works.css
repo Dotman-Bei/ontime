@@ -1,0 +1,17 @@
+.how h2 {
+  margin-bottom: 14px;
+}
+
+.how__lists {
+  display: grid;
+  gap: 48px;
+}
+
+.how__point {
+  grid-template-columns: 28px 1fr;
+  align-items: start;
+}
+
+.how__point::after {
+  display: none;
+}
