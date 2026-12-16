@@ -1,0 +1,154 @@
+/* Two boards, one per side. Together from 1024 pixels, one at a time with a switch below that. */
+
+.both__switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 16px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-button);
+  overflow: hidden;
+}
+
+.both__switch button {
+  min-height: 44px;
+  padding: 10px 12px 8px;
+  border: 0;
+  background: var(--raised);
+  color: var(--ink);
+  font: 400 18px/22px var(--font-text);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+
+.both__switch button:hover {
+  background: var(--pale);
+}
+
+.both__switch button:focus-visible {
+  outline-offset: -5px;
+}
+
+.both__switch button[aria-pressed='true'] {
+  background: var(--green);
+  color: var(--sheet);
+}
+
+.both > .alert {
+  margin-bottom: 16px;
+}
+
+.both .both__name {
+  display: none;
+}
+
+.both__again a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+}
+
+@media (max-width: 1023px) {
+  .both[data-shown='customer'] [data-side='shop'],
+  .both[data-shown='shop'] [data-side='customer'] {
+    display: none;
+  }
+}
+
+/* Everything that changes, on both sides, fits one laptop screen without scrolling. */
+@media (min-width: 1024px) {
+  .both__switch {
+    display: none;
+  }
+
+  .binder:has(.both) {
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .sheet:has(> .both) {
+    padding: 12px 40px 16px;
+  }
+
+  .both__sides {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .both__board {
+    position: relative;
+    padding: 12px 14px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--raised);
+    box-shadow: var(--shadow-card);
+  }
+
+  .both .both__name {
+    display: block;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+
+  .both .side {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .both :is(.side__head, .side__ticket),
+  .both .side:not(:has(> .side__actions)) > .side__money {
+    grid-column: 1 / -1;
+  }
+
+  .both h2 {
+    padding-right: 120px;
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .both .side__head p {
+    min-height: 20px;
+    margin-top: 2px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .both .side__actions {
+    flex-direction: column;
+  }
+
+  .both .side__actions .button {
+    flex: 1 1 auto;
+    max-height: 56px;
+    padding-inline: 8px;
+  }
+
+  .both .side__note,
+  .both .card h3 {
+    display: none;
+  }
+
+  .both .card {
+    padding: 10px 12px;
+  }
+
+  .both .purse__bar {
+    margin-top: 2px;
+  }
+
+  .both .ticket {
+    border-width: 8px;
+  }
+
+  .both .stubs {
+    padding-block: 10px 12px;
+  }
+
+  /* One voice for a screen reader when both tickets are on the page. */
+  .both [data-side='shop'] .ticket__news {
+    display: none;
+  }
+}

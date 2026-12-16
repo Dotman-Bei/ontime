@@ -1,0 +1,29 @@
+/* The top of a page that explains: headline left, words and buttons right, the ticket below. */
+
+.hero {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.hero__text {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.hero__news:empty {
+  display: none;
+}
+
+.hero__ticket {
+  max-width: 1134px;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    margin-bottom: 54px;
+  }
+}
