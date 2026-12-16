@@ -182,7 +182,7 @@ Two more commands move test CKB: `npm run proof:fiber` locks five payments, canc
 
 ### Settings
 
-All of them are in `.env.example`. None is a secret.
+All but the last are in `.env.example`. None is a secret.
 
 | Name | Example | Meaning |
 |---|---|---|
