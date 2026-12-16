@@ -6,7 +6,7 @@
 ## Demo
 
 - **Try it in your browser:** https://ontime-tickets.vercel.app/both (simulated payments, nothing to install)
-- TBD-post-build:demo-video-url (real payments on testnet)
+- [Demo video](https://youtu.be/VEgHF3w0-d4), 2 min 34 s (real payments on testnet)
 
 The public site simulates its payments, and every page says so. The video shows the same journey with real Fiber payments on CKB testnet, read back from both nodes.
 
