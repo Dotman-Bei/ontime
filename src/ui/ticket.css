@@ -1,0 +1,213 @@
+/* The job ticket: a ruled mint label with five stubs under a tear line. It adapts to its own width. */
+
+.ticket {
+  container-type: inline-size;
+  overflow: hidden;
+  border: 6px solid var(--mint-edge);
+  border-radius: 12px;
+  background: var(--mint);
+}
+
+.ticket__label {
+  padding: 10px 10px 0;
+}
+
+.ticket__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding-bottom: 4px;
+}
+
+.ticket__shop {
+  font: 600 24px/28px var(--font-head);
+  overflow-wrap: anywhere;
+}
+
+.ticket__boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ticket__box {
+  padding: 4px 8px 5px 0;
+  border-top: 1px solid var(--ink);
+}
+
+.ticket__box--fee {
+  padding-left: 8px;
+  border-left: 1px solid var(--ink);
+}
+
+.ticket__box--wide,
+.ticket__box--late {
+  grid-column: 1 / -1;
+}
+
+.ticket__box dt {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.ticket__box dd {
+  font: 400 15px/19px var(--font-type);
+  overflow-wrap: anywhere;
+}
+
+.clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 8px 10px 6px;
+  border-top: 1px solid var(--ink);
+  background: var(--pale);
+}
+
+.clock__status {
+  font-weight: 700;
+}
+
+.clock__next {
+  font-size: 16px;
+}
+
+.clock__next strong {
+  font-size: 24px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.stubs {
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  border-top: 2px dashed var(--ink);
+}
+
+/* On a phone each stub is a full-width slip, so its words are never squeezed. */
+.stub {
+  display: grid;
+  grid-template-columns: 12px 22px 62px 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px 6px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-tile);
+  background: var(--pale);
+  transition:
+    background-color 300ms var(--ease),
+    border-color 300ms var(--ease),
+    color 300ms var(--ease),
+    translate 300ms var(--ease);
+}
+
+.stub__number {
+  font: 400 15px/18px var(--font-type);
+}
+
+.stub__amount {
+  font-weight: 700;
+}
+
+.stub__words {
+  font-size: 16px;
+  line-height: 19px;
+}
+
+.stub[data-status='unlocked'] {
+  border: 2px dashed var(--ink-soft);
+  background: transparent;
+}
+
+.stub[data-status='returned'] {
+  border-color: var(--orange);
+}
+
+.stub[data-status='returned'] .stub__icon {
+  stroke-width: 2.5;
+}
+
+.stub[data-status='paid'] {
+  background: var(--green);
+  color: var(--sheet);
+}
+
+/* The only thing on a page that keeps moving: money on its way. */
+.stub:is([data-status='locking'], [data-status='returning'], [data-status='paying']) .stub__icon {
+  animation: on-its-way 1.2s ease-in-out infinite;
+}
+
+@keyframes on-its-way {
+  50% {
+    scale: 2;
+  }
+}
+
+.ticket__demo {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+@container (min-width: 440px) {
+  .ticket__label {
+    padding-inline: 14px;
+  }
+
+  .ticket__boxes {
+    grid-template-columns: 1.15fr 0.85fr 1.5fr;
+  }
+
+  .ticket__box--late {
+    grid-column: auto;
+    padding-left: 8px;
+    border-left: 1px solid var(--ink);
+  }
+
+  .clock {
+    padding-inline: 14px;
+  }
+
+  .stubs {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    padding: 12px 14px 16px;
+  }
+
+  .stub {
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    gap: 4px;
+    min-height: 124px;
+    padding: 9px 8px 6px;
+  }
+
+  .stub__icon {
+    justify-self: end;
+  }
+
+  .stub__amount,
+  .stub__words {
+    grid-column: 1 / -1;
+  }
+
+  .stub__words {
+    font-size: 14px;
+    line-height: 17px;
+  }
+
+  /* A returned stub is torn off: it drops a little below the line. */
+  .stub[data-status='returned'] {
+    translate: 0 6px;
+  }
+}
+
+@media (min-width: 700px) {
+  .ticket {
+    border-width: 12px;
+  }
+}
