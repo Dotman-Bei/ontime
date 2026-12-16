@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-live/
+data/
+.env
+.env.*
+!.env.example
+.vercel/
+test-results/
+playwright-report/
+*.log

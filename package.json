@@ -1,0 +1,49 @@
+{
+  "name": "ontime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build:site": "tsc --noEmit && vite build --outDir dist",
+    "pack:site": "npm run build:site && node scripts/pack-site.ts",
+    "build:live": "tsc --noEmit && vite build --mode live --outDir dist-live",
+    "live": "npm run build:live && npm run backend",
+    "backend": "node --env-file=.env --disable-warning=ExperimentalWarning src/server/main.ts",
+    "check:nodes": "node scripts/check-nodes.ts --funds",
+    "proof:fiber": "node scripts/fiber-proof.ts",
+    "rehearse": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/live-journey.ts",
+    "evidence": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/evidence.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "tsc --noEmit && vitest run",
+    "test:scripts": "node --test \"scripts/*.test.ts\"",
+    "test:site": "playwright test",
+    "test:hosted": "playwright test --config playwright.hosted.config.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.13",
+    "@tanstack/react-query": "5.108.7",
+    "hono": "5.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
