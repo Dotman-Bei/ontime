@@ -1,0 +1,104 @@
+.receipt {
+  display: grid;
+  gap: 24px;
+}
+
+.receipt__head p {
+  margin-top: 8px;
+}
+
+/* The small ticket label pinned to the corner of the sheet. */
+.receipt__label {
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-tag);
+  background: var(--mint);
+}
+
+.receipt__label div {
+  padding: 5px 10px 4px;
+}
+
+.receipt__label div + div {
+  border-top: 1px solid var(--ink);
+}
+
+.receipt__label dt {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.receipt__label dd {
+  font: 400 16px/20px var(--font-type);
+  overflow-wrap: anywhere;
+}
+
+.receipt__stub {
+  display: grid;
+  grid-template-columns: 16px 22px 1fr auto;
+  align-items: start;
+  gap: 2px 10px;
+  padding: 12px 10px 10px;
+  background: var(--raised);
+}
+
+.receipt__words {
+  display: grid;
+}
+
+.receipt__time {
+  grid-area: 2 / 3;
+  font: 400 15px/20px var(--font-type);
+}
+
+.receipt__amount {
+  grid-area: 1 / 4;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.receipt__totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 10px 6px;
+}
+
+.receipt__totals div:last-child {
+  border-top: 2px dashed var(--ink);
+}
+
+.receipt__totals dd {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+@media (min-width: 800px) {
+  .receipt {
+    grid-template-columns: 1fr 340px;
+    gap: 40px;
+  }
+
+  .receipt > :not(.receipt__head, .receipt__label) {
+    grid-column: 1 / -1;
+  }
+
+  .receipt__stub {
+    grid-template-columns: 16px 22px 1fr 260px 120px;
+    align-items: center;
+  }
+
+  .receipt__time {
+    grid-area: auto;
+  }
+
+  .receipt__amount {
+    grid-area: auto;
+    grid-column: 5;
+    text-align: right;
+  }
+
+  .receipt__totals {
+    justify-self: end;
+    width: 440px;
+  }
+}

@@ -6,6 +6,7 @@ import { BothStartPage } from './both-start-page.tsx';
 import { CustomerPage } from './customer-page.tsx';
 import { Frame } from './frame.tsx';
 import { MessageSheet } from './messages.tsx';
+import { ReceiptPage } from './receipt-page.tsx';
 import { ShopTicketPage } from './shop-ticket-page.tsx';
 
 /** Every page, inside the binder. */
@@ -17,6 +18,7 @@ export function Pages() {
         <Route path={ROUTES.shopTicket} element={<ShopTicketPage />} />
         <Route path={ROUTES.bothStart} element={<BothStartPage />} />
         <Route path={ROUTES.both} element={<BothPage />} />
+        <Route path={ROUTES.receipt} element={<ReceiptPage />} />
         <Route path="*" element={<MessageSheet message={MESSAGES.pageNotFound} />} />
       </Routes>
     </Frame>
