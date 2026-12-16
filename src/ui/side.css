@@ -1,0 +1,160 @@
+/* One side of a ticket: words, the ticket, what to tap, and the money. */
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.side__head p {
+  max-width: 60ch;
+  margin-top: 6px;
+}
+
+.side__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.side__actions .button {
+  flex: 1 1 160px;
+}
+
+.side__actions p {
+  flex: 1 0 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.alert {
+  padding: 10px 12px 8px;
+  border: 2px solid var(--orange);
+  border-radius: var(--radius-tile);
+  background: var(--card);
+}
+
+.sheet > .alert {
+  margin-bottom: 16px;
+}
+
+.purse__bar {
+  display: flex;
+  height: 16px;
+  margin-block: 8px;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-tag);
+  background: var(--sheet);
+}
+
+.purse__bar span {
+  flex-basis: 0;
+  min-width: 0;
+  transition: flex-grow 300ms var(--ease);
+}
+
+.purse__parts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.purse__parts dt {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.purse__parts dt::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.purse__parts dd {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+[data-part='purse-available'] dt::before,
+.purse__bar [data-part='purse-available'] {
+  background: var(--mint);
+}
+
+[data-part='purse-locked'] dt::before,
+.purse__bar [data-part='purse-locked'] {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 1px, var(--card) 1px 4px);
+}
+
+[data-part='purse-paid'] dt::before,
+.purse__bar [data-part='purse-paid'] {
+  background: var(--green);
+}
+
+/* On a phone the buttons stay in reach while the ticket scrolls. */
+@media (max-width: 699px) {
+  .side__actions:has(.button) {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    margin-inline: -8px;
+    padding: 8px;
+    border-top: 1px solid var(--ink);
+    background: var(--sheet);
+  }
+}
+
+/* Alone on a wide page: a panel holds the ticket, and the money card overlaps the panel's right edge. */
+@media (min-width: 1100px) {
+  .sheet > .side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 384px;
+    grid-template-rows: auto auto 1fr;
+    gap: 0 24px;
+  }
+
+  .sheet > .side > .side__head {
+    grid-column: 1 / -1;
+    margin-bottom: 40px;
+  }
+
+  .sheet > .side::before {
+    content: '';
+    grid-area: 2 / 1 / 4 / 3;
+    margin-right: 64px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--raised);
+    box-shadow: var(--shadow-card);
+  }
+
+  .sheet > .side > .side__ticket {
+    grid-area: 2 / 1;
+    margin: 24px 0 24px 24px;
+  }
+
+  .sheet > .side > .side__actions {
+    grid-area: 3 / 1;
+    align-self: start;
+    margin: 0 0 24px 24px;
+  }
+
+  .sheet > .side > .side__money {
+    grid-area: 2 / 2 / 4 / 3;
+    align-self: start;
+    margin-block: 24px;
+  }
+}

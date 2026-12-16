@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router';
 import { MESSAGES } from '../client/notices.ts';
+import { ROUTES } from '../client/routes.ts';
+import { CustomerPage } from './customer-page.tsx';
 import { Frame } from './frame.tsx';
 import { MessageSheet } from './messages.tsx';
 
@@ -8,6 +10,7 @@ export function Pages() {
   return (
     <Frame>
       <Routes>
+        <Route path={ROUTES.customerTicket} element={<CustomerPage />} />
         <Route path="*" element={<MessageSheet message={MESSAGES.pageNotFound} />} />
       </Routes>
     </Frame>
