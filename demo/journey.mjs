@@ -55,6 +55,12 @@ const pause = (ms) => page.waitForTimeout(recording ? ms : 400);
 
 try {
   if (recording) {
+    // A pointer and an outline, so a viewer can see each tap. Drawn by Playwright, not by the app.
+    await page.screencast.showActions({
+      cursor: 'pointer',
+      duration: 900,
+      style: { title: 'display: none', highlight: 'outline: 4px solid #eb5c14; outline-offset: 3px' },
+    });
     await page.screencast.start({
       quality: 100,
       size: { width: 1920, height: 1080 },
@@ -71,7 +77,7 @@ try {
   await expect(page.getByTestId('mode-notice')).toContainText('Real Fiber payments');
   await expect(page.getByTestId('start-demo')).toBeVisible();
   await shot('01-start');
-  await pause(5000);
+  await pause(9000);
 
   mark('make ticket');
   await page.getByTestId('start-demo').click();
@@ -80,7 +86,7 @@ try {
   mark('ticket open');
   await shot('02-ticket-open');
   await proof('before');
-  await pause(5000);
+  await pause(12000);
 
   mark('lock tapped');
   await page.getByTestId('lock-fee').click();
@@ -97,14 +103,14 @@ try {
   await expect(stub(2)).toHaveAttribute('data-status', 'returned', { timeout: 60_000 });
   mark('stub 2 returned');
   await shot('05-stub-2');
-  await pause(4000);
+  await pause(7500);
 
   mark('ready tapped');
   await page.getByTestId('ready').click();
   await expect(page.getByTestId('not-ready')).toBeVisible({ timeout: 20_000 });
   for (const number of [3, 4, 5]) await expect(stub(number)).toHaveAttribute('data-status', 'locked');
   await shot('06-ready');
-  await pause(5000);
+  await pause(4500);
 
   mark('collected tapped');
   await page.getByTestId('collected').click();
@@ -125,8 +131,7 @@ try {
   await expect(page.getByRole('heading').first()).toBeVisible();
   await page.waitForTimeout(1500);
   await shot('08-receipt');
-  await page.screenshot({ path: join(out, 'shots', '08-receipt-full.png'), fullPage: true });
-  await pause(6000);
+  await pause(9000);
 
   if (trouble.length) throw new Error(`The page crashed: ${trouble.join(' | ')}`);
   mark('done');
