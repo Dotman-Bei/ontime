@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "marks": {
+    "shop signed up": "2026-12-16T14:36:31.224Z",
+    "channel ready": "2026-12-16T14:36:31.362Z",
+    "five stubs locked": "2026-12-16T14:36:32.866Z",
+    "two stubs returned": "2026-12-16T14:37:28.882Z",
+    "closed": "2026-12-16T14:37:29.255Z"
+  },
+  "checks": {
+    "two stubs returned, three paid": true,
+    "purse shows ₦17,000": true,
+    "customer node is down 6 CKB": true,
+    "shop node is up 6 CKB": true,
+    "two Cancelled / Failed": true,
+    "three Paid / Success": true
+  },
+  "stubs": [
+    {
+      "number": 1,
+      "paymentHash": "0xacdf2792f855f3f137805eda842322116966c1021d8e5cbf5653ba2a258f7972",
+      "invoice": "Cancelled",
+      "payment": "Failed"
+    },
+    {
+      "number": 2,
+      "paymentHash": "0x6fc2367172b552a58ee01026d71fac3ab96fe08f7ebd524bacfec3ac45091769",
+      "invoice": "Cancelled",
+      "payment": "Failed"
+    },
+    {
+      "number": 3,
+      "paymentHash": "0xa41926d4f20a7ab98dbfc9a05011baca44a39e5fd571b11dc590dfe1cbb42385",
+      "invoice": "Paid",
+      "payment": "Success"
+    },
+    {
+      "number": 4,
+      "paymentHash": "0x8758c47ce5378ac0ac474db03dd60f9e32860a91940263f576b62ddc04169164",
+      "invoice": "Paid",
+      "payment": "Success"
+    },
+    {
+      "number": 5,
+      "paymentHash": "0x9bd0c54c36b1bb72d95e3ee14229e53f553d672889c49597d02cdb3fe8577676",
+      "invoice": "Paid",
+      "payment": "Success"
+    }
+  ]
+}
