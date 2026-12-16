@@ -10,6 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
+import { page } from './page.mjs';
 
 const repo = dirname(dirname(fileURLToPath(import.meta.url)));
 const mode = process.argv[2] ?? 'record';
@@ -18,24 +19,6 @@ const out = join(repo, 'demo', 'out', mode, 'cards');
 mkdirSync(out, { recursive: true });
 
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const font = (path) => pathToFileURL(join(repo, 'node_modules', path)).href;
-
-export const page = (body, extra = '') => `<!doctype html><meta charset="utf-8">
-<link rel="stylesheet" href="${font('@fontsource-variable/radio-canada-big/wght.css')}">
-<link rel="stylesheet" href="${font('@fontsource-variable/overpass/wght.css')}">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0 }
-  body { width: 1920px; height: 1080px; background: #005c00; color: #29211e;
-         font: 400 34px/1.4 'Overpass Variable', sans-serif; padding: 40px }
-  .sheet { width: 100%; height: 100%; background: #ebebeb; border-radius: 16px; padding: 70px 120px;
-           display: flex; flex-direction: column }
-  h1 { font: 700 150px/1.05 'Radio Canada Big Variable', sans-serif }
-  h2 { font: 700 62px/1.15 'Radio Canada Big Variable', sans-serif }
-  .tag { font-size: 52px; color: #117025; margin-top: 18px }
-  .soft { color: #453b41 }
-  ${extra}
-</style>${body}`;
-
 const title = page(
   `<div class="sheet" style="justify-content:center">
      <h1>OnTime</h1>
@@ -79,7 +62,7 @@ const outro = page(
      <p class="tag">Ready on time, or the express fee comes back.</p>
      <p style="margin-top:64px">Try both sides (simulated payments):</p>
      <p style="font-size:52px;font-weight:700">ontime-tickets.vercel.app/both</p>
-     <p class="soft" style="margin-top:56px">Show Me the Use Case · Fiber Network Product Hackathon</p>
+     <p class="soft" style="margin-top:56px">Show Me the Use Case: Fiber Network Product Hackathon</p>
    </div>`,
 );
 
