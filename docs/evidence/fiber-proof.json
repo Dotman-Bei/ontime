@@ -1,0 +1,109 @@
+{
+  "ranAt": "2026-12-16T13:52:32.595Z",
+  "passed": true,
+  "failures": [],
+  "timings": [
+    {
+      "stub": 1,
+      "step": "lock",
+      "ms": 256
+    },
+    {
+      "stub": 2,
+      "step": "lock",
+      "ms": 218
+    },
+    {
+      "stub": 3,
+      "step": "lock",
+      "ms": 219
+    },
+    {
+      "stub": 4,
+      "step": "lock",
+      "ms": 225
+    },
+    {
+      "stub": 5,
+      "step": "lock",
+      "ms": 229
+    },
+    {
+      "stub": 1,
+      "step": "return",
+      "ms": 214
+    },
+    {
+      "stub": 2,
+      "step": "return",
+      "ms": 218
+    },
+    {
+      "stub": 3,
+      "step": "pay",
+      "ms": 218
+    },
+    {
+      "stub": 4,
+      "step": "pay",
+      "ms": 217
+    },
+    {
+      "stub": 5,
+      "step": "pay",
+      "ms": 220
+    }
+  ],
+  "ends": [
+    {
+      "stub": 1,
+      "hash": "0x9e3a81948c8fe3c4fbc474e88229db5dcd292795d4474ce4d61b00ed59cf6ed9",
+      "invoice": "Cancelled",
+      "payment": "Failed",
+      "fee": "0x0"
+    },
+    {
+      "stub": 2,
+      "hash": "0x38ed6173ea3ca08f15ba9892017395f53b9f01f1a4b76e5974fcc1f44650e19e",
+      "invoice": "Cancelled",
+      "payment": "Failed",
+      "fee": "0x0"
+    },
+    {
+      "stub": 3,
+      "hash": "0x8f75587d60408b0aa1e76ff78652f830beb4b2a6565e3ef90da6ed0659a276d7",
+      "invoice": "Paid",
+      "payment": "Success",
+      "fee": "0x0"
+    },
+    {
+      "stub": 4,
+      "hash": "0xddb130c2bdd43ef9fa4a7a1d43656669ac33e99568e734d4290aaa1a7ee426d7",
+      "invoice": "Paid",
+      "payment": "Success",
+      "fee": "0x0"
+    },
+    {
+      "stub": 5,
+      "hash": "0x25175c7afe8e7ca8d0fba191e55d8cb5f92967d96fb27af764b53b8555ce5167",
+      "invoice": "Paid",
+      "payment": "Success",
+      "fee": "0x0"
+    }
+  ],
+  "lockEnds": [
+    "2026-12-16T20:42:30.351Z",
+    "2026-12-16T20:42:30.586Z",
+    "2026-12-16T20:42:30.805Z",
+    "2026-12-16T20:42:31.023Z",
+    "2026-12-16T20:42:31.250Z"
+  ],
+  "customerNode": {
+    "localBefore": "400 CKB",
+    "localAfter": "394 CKB"
+  },
+  "shopNode": {
+    "localBefore": "0 CKB",
+    "localAfter": "6 CKB"
+  }
+}
