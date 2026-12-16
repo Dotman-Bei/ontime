@@ -2,7 +2,7 @@
 
 > **Ready on time, or the express fee comes back.** Express-job tickets for tailors and laundries.
 
-- **Status:** design approved 2026-12-16; this written spec awaits the builder's review
+- **Status:** approved by the builder, 2026-12-16
 - **What and why:** [`docs/idea-forge/2026-12-16-ontime-brief.md`](../../idea-forge/2026-12-16-ontime-brief.md).
   This spec fixes *how it behaves*. Where the two differ, this spec wins, and section 14 lists every
   difference.
@@ -20,8 +20,9 @@
 | Money | No paid account anywhere. Test CKB only |
 | Demo | No wallet pop-up |
 
-**No Fiber command has been run yet.** Every statement here about how the node behaves comes from its
-docs or its v0.10.1 source. The first build task tests them.
+**No payment has been made yet.** Both nodes are installed, funded and answering (checked read-only on
+2026-12-16 at 14:01 Lagos). Every statement here about how payments behave comes from the node's docs or
+its v0.10.1 source. The first build task tests them.
 
 ## 2. What the product does
 
@@ -165,8 +166,9 @@ Worked examples, with ready-by 16:00 and a one-hour interval:
 
 ### 5.5 The shop's record
 
-The record is worked out from closed tickets only: how many, how many were on time (no stub returned),
-how many were late, and how many stubs went back. It starts empty, and there is no sample history.
+The record is worked out from closed tickets only: how many, how many were on time (no stub went back for
+lateness), how many were late, and how many stubs went back. A stub that came back only because its lock
+ended doesn't make a ticket late. It starts empty, and there is no sample history.
 
 ### 5.6 Purse
 
@@ -244,7 +246,11 @@ anything else is built. It:
 2. locks five stubs of 2 CKB
 3. cancels two, releases three
 4. prints every invoice state, every payment state, both nodes' balances before and after, the time each
-   step took, and the real end time of each lock
+   step took, and the real end time of each lock, and saves them to `docs/evidence/fiber-proof.json`
+
+With `--check` it moves nothing: it asks both nodes whether the saved run is true. If a stub fails to lock,
+it cancels every stub it had locked. The builder starts both nodes by hand, and no script starts or stops
+one.
 
 **It passes only if** two invoices are `Cancelled` with their payments `Failed`, three are `Paid` with
 their payments `Success`, the customer node is down by exactly 6 CKB, the shop node is up by exactly
@@ -262,6 +268,7 @@ If a return takes longer than 20 seconds, the demo interval goes up before filmi
 | `FIBER_DRIVER` | `live` | `live` or `simulated`. There is no default: the backend won't start without it |
 | `CUSTOMER_NODE_URL` | `http://127.0.0.1:8227` | Customer node's RPC |
 | `SHOP_NODE_URL` | `http://127.0.0.1:8237` | Shop node's RPC |
+| `SHOP_NODE_PEER` | `/ip4/127.0.0.1/tcp/8238` | Where the customer node connects to the shop node |
 | `ONTIME_HOST`, `ONTIME_PORT` | `127.0.0.1`, `8787` | Where the backend listens |
 | `ONTIME_DB` | `./data/ontime.sqlite` | Database file, not in git |
 | `VITE_ONTIME_BACKEND` | `/api` | Read when the site is built. Empty means in-browser and simulated |
@@ -329,8 +336,11 @@ Every item comes from the named hook in `src/client`. Pages never fetch or compu
 | Shop's ticket | State, five stubs, time to the next return, customer link | Copy link, Ready | `useTicket` |
 | Customer's ticket | Shop name and record, job, ready-by time, what comes back if late, five stubs, time to the next return, purse (available and locked) | Lock the fee, Collected, It isn't ready | `useTicket`, `usePurse` |
 | Receipt | All five stubs with amount, ending, reason and time; totals returned and paid; on time or late | Back to the ticket | `useTicket` |
-| Both sides | The shop's ticket and the customer's ticket, live, with both balances in view | Every action of both sides | `useTicket`, `usePurse`, `useShop` |
+| Both sides | The shop's ticket and the customer's ticket, live, with both balances in view | Start a demo ticket. Every action of both sides | `useStartDemo`, `useTicket`, `usePurse`, `useShop` |
 | How it works | Section 13, and the trust points in 10.6 | Try both sides | `useMode` |
+
+Every page that counts down to the next return uses `useTimeLeft`, which follows the engine's clock and
+not the device's.
 
 **Fiber details.** The shop's ticket, the customer's ticket and both-sides have an optional panel,
 closed by default, fed by `useProof`. It lists each stub's invoice state and payment state, and each
@@ -436,8 +446,8 @@ How it works also states, in plain words:
 
 - **Host:** Vercel's free plan, serving static files. Every unknown path serves the app, so a shared
   ticket link reaches the page in 10.5 and not the host's own error page.
-- **Upload:** only the built files are uploaded. The source stays in the private repo, and the build
-  includes no source maps.
+- **Upload:** only the built files are uploaded, from a folder outside the repo, so no source or commit
+  details can go with them. The build includes no source maps.
 - **Two deploys:**
   1. **Thursday:** a bare page that shows the simulated notice, depending only on the app skeleton. The
      builder's Vercel sign-in is a step of this task. It proves that the address opens without a login
@@ -487,6 +497,8 @@ These go in the README and on the how-it-works page.
 8. **About 25 open tickets per channel,** because the node allows 125 payments in flight.
 9. **No ticket can need a lock longer than 13 days.**
 10. **Naira amounts are an example rate,** and everything is test CKB.
+11. **CKB itself does little here.** Its role is opening and funding the payment channels. Locking,
+    returning and paying the stubs all happen on Fiber, off the chain. There is no CKB script.
 
 ## 14. Where this differs from the brief
 
@@ -498,7 +510,8 @@ These go in the README and on the how-it-works page.
 | Ready-by time passes on the demo | On demo tickets it is 30 seconds after the lock | A slow reader would otherwise miss the start |
 | Sample history must be labelled | There is none | Nothing to label, nothing to explain |
 
-Everything in the brief's "Out of scope" list stays out.
+Everything in the brief's "Out of scope" list stays out. The README and the submission notes both say
+limitation 11 plainly.
 
 ## 15. Build order
 
@@ -511,13 +524,15 @@ Everything in the brief's "Out of scope" list stays out.
 | 5 | `frontend-ui` | Pages. Planned at Step 1.5, not here | 4 |
 | 6 | `delivery` | Thursday's bare-page deploy, browser checks, final deploy, README | Skeleton for the first, then 5 |
 
-- Subsystems 1 and 2 don't depend on each other, so the engine can be built while the nodes sync.
+- **The proof runs first.** It needs nothing else built. Subsystem 2 doesn't depend on it, but nothing that
+  touches a node may start until it passes.
 - The bare-page deploy needs only the skeleton and runs on Thursday.
 - The journey must be filmable by Thursday 22:00.
 - **If time runs short, cut the in-app Fiber details panel first.** The evidence command still gives the
   video its proof.
-- These steps wait for the builder: node install and keys, the faucet, running the proof on testnet, the
-  Vercel sign-in, both deploys, and the submission.
+- The builder has already done the node install, the keys and the faucet. These steps still wait for the
+  builder: running the proof on testnet, the testnet rehearsal, the Vercel sign-in and both deploys,
+  publishing the repo, and the submission.
 
 ## 16. Design decisions
 
