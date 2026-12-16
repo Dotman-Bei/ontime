@@ -6,6 +6,7 @@ import { BothStartPage } from './both-start-page.tsx';
 import { CustomerPage } from './customer-page.tsx';
 import { Frame } from './frame.tsx';
 import { MessageSheet } from './messages.tsx';
+import { NewTicketPage } from './new-ticket-page.tsx';
 import { ReceiptPage } from './receipt-page.tsx';
 import { ShopPage } from './shop-page.tsx';
 import { ShopTicketPage } from './shop-ticket-page.tsx';
@@ -21,6 +22,7 @@ export function Pages() {
         <Route path={ROUTES.both} element={<BothPage />} />
         <Route path={ROUTES.receipt} element={<ReceiptPage />} />
         <Route path={ROUTES.shop} element={<ShopPage />} />
+        <Route path={ROUTES.newTicket} element={<NewTicketPage />} />
         <Route path="*" element={<MessageSheet message={MESSAGES.pageNotFound} />} />
       </Routes>
     </Frame>

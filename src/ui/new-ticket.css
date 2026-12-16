@@ -1,0 +1,32 @@
+.columns .ruled h2 {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.new-ticket__fields {
+  display: grid;
+  gap: 18px;
+}
+
+.new-ticket__preview {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.new-ticket__preview li {
+  display: grid;
+}
+
+.new-ticket__when {
+  font: 400 15px/20px var(--font-type);
+}
+
+/* What goes back stays in view while the form is filled in. */
+@media (min-width: 1300px) {
+  .new-ticket__preview {
+    position: sticky;
+    top: 56px;
+    align-self: start;
+  }
+}
