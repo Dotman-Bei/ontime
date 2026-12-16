@@ -4,6 +4,7 @@ import { createEngine } from '../core/engine.ts';
 import { Refusal } from '../core/errors.ts';
 import { createKeyValueStore } from '../core/key-value.ts';
 import type { KeyValue } from '../core/key-value.ts';
+import { createMutex } from '../core/mutex.ts';
 import { createRunner } from '../core/runner.ts';
 import type { NewTicketInput, Trade } from '../core/types.ts';
 import type { ModeView, ProofView, PurseView, ShopView, TicketView } from '../core/views.ts';
@@ -100,7 +101,8 @@ export function createInBrowserApi(
   const engine = createEngine({
     store: createKeyValueStore(storage),
     fiber: createSimulatedFiber(storage, now),
-    exclusive: createBrowserExclusive(),
+    // With storage blocked the browser blocks its locks too, and nothing is shared between tabs anyway.
+    exclusive: keepsData ? createBrowserExclusive() : createMutex(),
     now,
   });
   const runner = createRunner(engine);

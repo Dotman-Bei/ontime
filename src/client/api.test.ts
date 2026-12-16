@@ -1,7 +1,7 @@
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { until } from '../../tests/journey.ts';
 import { createMemoryKeyValue } from '../core/key-value.ts';
 import { startBackend } from '../server/backend.ts';
@@ -56,6 +56,24 @@ describe('the public site, inside one browser', () => {
     reopened.push(60_000);
     const ticket = await until(() => reopened.api.ticket(id), (value) => value.returnedNaira === 2000, WAIT);
     expect(ticket.can.collected).toBe(true);
+  });
+
+  it('still works when the browser blocks storage, and its locks with it', async () => {
+    const denied = () => Promise.reject(new DOMException('denied', 'SecurityError'));
+    vi.stubGlobal('navigator', { locks: { request: denied } });
+    try {
+      const api = createInBrowserApi({ storage: createMemoryKeyValue(), keepsData: false });
+      stops.push(api.stop);
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const stuck = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('The demo never got started.')), 8000);
+      });
+      const id = await Promise.race([startDemo(api, () => {}), stuck]).finally(() => clearTimeout(timer));
+      await api.lock(id);
+      await until(() => api.ticket(id), (ticket) => ticket.status === 'running', WAIT);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('does not know a ticket made in another browser', async () => {
