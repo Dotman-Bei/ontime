@@ -1,5 +1,6 @@
 import { useParams } from 'react-router';
 import { CustomerSide } from './customer-side.tsx';
+import { FiberDetails } from './fiber-details.tsx';
 import { TicketGate } from './ticket-gate.tsx';
 import { usePageTitle } from './title.ts';
 
@@ -8,6 +9,13 @@ export function CustomerPage() {
   const { ticketId = '' } = useParams();
   usePageTitle('Your ticket');
   return (
-    <TicketGate id={ticketId}>{(ticket, actions) => <CustomerSide ticket={ticket} actions={actions} />}</TicketGate>
+    <TicketGate id={ticketId}>
+      {(ticket, actions) => (
+        <>
+          <CustomerSide ticket={ticket} actions={actions} />
+          <FiberDetails ticket={ticket} />
+        </>
+      )}
+    </TicketGate>
   );
 }

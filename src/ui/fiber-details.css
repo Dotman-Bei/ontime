@@ -1,0 +1,71 @@
+.fiber {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--raised);
+}
+
+.fiber summary {
+  min-height: 44px;
+  padding: 12px 16px 8px;
+  border-radius: var(--radius-card);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fiber > p,
+.fiber__body {
+  padding: 4px 16px 16px;
+}
+
+.fiber__body {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+
+.fiber dd,
+.fiber td {
+  font: 400 14px/19px var(--font-type);
+}
+
+.fiber dt,
+.fiber th,
+.fiber caption {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  text-align: left;
+}
+
+.fiber caption {
+  padding-bottom: 6px;
+  font-weight: 700;
+}
+
+.fiber__stubs li {
+  padding-block: 10px 8px;
+  border-top: 1px solid var(--ink);
+}
+
+.fiber__stubs dl {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 2px 12px;
+}
+
+.fiber table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.fiber :is(td, th) {
+  padding: 7px 8px 5px 0;
+  border-top: 1px solid var(--ink);
+  vertical-align: top;
+}
+
+.fiber td span {
+  display: block;
+}

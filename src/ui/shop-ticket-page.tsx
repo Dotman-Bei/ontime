@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { ROUTES } from '../client/routes.ts';
+import { FiberDetails } from './fiber-details.tsx';
 import { ShopSide } from './shop-side.tsx';
 import { TicketGate } from './ticket-gate.tsx';
 import { usePageTitle } from './title.ts';
@@ -18,6 +19,7 @@ export function ShopTicketPage() {
             </p>
           )}
           <ShopSide ticket={ticket} actions={actions} />
+          <FiberDetails ticket={ticket} />
         </>
       )}
     </TicketGate>
