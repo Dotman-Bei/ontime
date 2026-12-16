@@ -1,0 +1,218 @@
+/* Design tokens, read from docs/design/frontend-reference.md. Every colour, font and radius lives here. */
+@import '@fontsource-variable/radio-canada-big/wght.css';
+@import '@fontsource-variable/overpass/wght.css';
+@import '@fontsource/cousine/400.css';
+
+:root {
+  --board: #005c00;
+  --sheet: #ebebeb;
+  --raised: #f7f7f7;
+  --card: #ffffff;
+  --mint: #85c093;
+  --pale: #a0caaa;
+  --mint-edge: #77aa83;
+  --sage: #94ba9d;
+  --ink: #29211e;
+  --ink-soft: #453b41;
+  --green: #117025;
+  --line: #e0e0e0;
+  --orange: #eb5c14;
+
+  /* Headlines only. It has no naira sign, so an amount is never set in it. */
+  --font-head: 'Radio Canada Big Variable', 'Overpass Variable', sans-serif;
+  /* Text and every amount. */
+  --font-text: 'Overpass Variable', sans-serif;
+  /* Values typed on a ticket. */
+  --font-type: 'Cousine', monospace;
+
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --radius-tile: 10px;
+  --radius-tag: 4px;
+  --shadow-card:
+    0 4px 4px -4px rgb(0 0 0 / 0.14), 0 1px 1px -0.5px rgb(0 0 0 / 0.08), 0 12px 24px -6px rgb(0 0 0 / 0.08),
+    0 8px 16px -4px rgb(0 0 0 / 0.1);
+  --ease: cubic-bezier(0, 0, 0.2, 1);
+
+  /* The binder: board showing beside a sheet, then sheet edge to content. Slim on a phone. */
+  --edge: 8px;
+  --inset: 18px;
+  --section: 40px;
+}
+
+@media (min-width: 700px) {
+  :root {
+    --edge: 24px;
+    --inset: 56px;
+    --section: 64px;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --edge: 39px;
+    --inset: 102px;
+    --section: 88px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--board);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 18px/24px var(--font-text);
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+h1 {
+  font: 600 36px/42px var(--font-head);
+  text-wrap: balance;
+}
+
+h2 {
+  font: 600 24px/28px var(--font-head);
+  text-wrap: balance;
+}
+
+h3 {
+  font: 600 18px/22px var(--font-head);
+}
+
+@media (min-width: 700px) {
+  h1 {
+    font-size: 48px;
+    line-height: 56px;
+  }
+
+  h2 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  transition: color 150ms var(--ease);
+}
+
+a:hover {
+  color: var(--green);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.lead {
+  font-size: 20px;
+  line-height: 27px;
+}
+
+.small {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px 8px;
+  border: 1px solid var(--green);
+  border-radius: var(--radius-button);
+  background: var(--green);
+  color: var(--sheet);
+  font: 400 18px/20px var(--font-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 150ms var(--ease),
+    background-color 150ms var(--ease);
+}
+
+.button:hover {
+  background: var(--board);
+  color: var(--sheet);
+}
+
+.button:active {
+  translate: 0 1px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button--line {
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.button--line:hover {
+  background: var(--pale);
+  color: var(--ink);
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 5px 1px;
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-tag);
+  font: 600 12px/14px var(--font-text);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Read out by a screen reader, not drawn. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
