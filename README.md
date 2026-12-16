@@ -7,9 +7,16 @@
 
 - **Try it in your browser:** https://ontime-tickets.vercel.app/both (simulated payments, nothing to install)
 - TBD-post-build:demo-video-url (real payments on testnet)
-- TBD-post-build:screenshot
 
 The public site simulates its payments, and every page says so. The video shows the same journey with real Fiber payments on CKB testnet, read back from both nodes.
+
+![OnTime with the shop on the left and the customer on the right: two of five stubs returned, three still locked](media/05-stub-2.png)
+
+*The job is late: two stubs are back with the customer, and three are still locked. Real payments on testnet.*
+
+![The same ticket, finished: two stubs returned to the customer, three paid to the shop](media/07-paid.png)
+
+*The job is collected: the shop is paid the three stubs that are left.*
 
 ## What it does
 
