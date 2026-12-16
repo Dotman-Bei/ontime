@@ -1,0 +1,201 @@
+/* The binder: hole-punched paper on a green board. Every page sits in this frame. */
+
+.binder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100dvh;
+  padding: 8px var(--edge) 24px;
+}
+
+/* One ring and its punched hole. It repeats down both edges and is never cut in half. */
+.paper {
+  position: relative;
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+}
+
+.paper::before,
+.paper::after {
+  content: '';
+  position: absolute;
+  inset-block: 12px;
+  z-index: 1;
+  width: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='150'%3E%3Ccircle cx='13' cy='75' r='4' fill='%23005c00' stroke='%2329211e' stroke-width='.8'/%3E%3Cpath d='M.5 72.5H13v5H.5z' fill='%23f7f7f7' stroke='%2329211e' stroke-width='.8'/%3E%3C/svg%3E")
+    center / 18px 150px space;
+  background-repeat: no-repeat space;
+  pointer-events: none;
+}
+
+.paper::before {
+  left: calc(-1 * var(--edge) + 1px);
+}
+
+.paper::after {
+  right: calc(-1 * var(--edge) + 1px);
+  scale: -1 1;
+}
+
+.sheet {
+  flex: 1;
+  padding: 24px var(--inset) 32px;
+}
+
+/* Content never spreads wider than it does on the reference. */
+.sheet > * {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+/* A strip is held by one ring at each end. */
+.strip::before,
+.strip::after {
+  inset-block: 0;
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 0 var(--inset);
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.strip a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-top: 2px;
+  text-decoration: none;
+}
+
+.strip a:hover,
+.strip a[aria-current='page'] {
+  text-decoration: underline dotted;
+  text-underline-offset: 6px;
+}
+
+.strip__name {
+  font: 600 20px/22px var(--font-head);
+}
+
+.strip__tagline {
+  display: none;
+}
+
+.strip ul {
+  display: flex;
+  gap: 16px;
+}
+
+.strip--notice {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  justify-content: center;
+  padding-block: 7px 5px;
+  background: var(--raised);
+  text-align: center;
+}
+
+.strip--foot {
+  flex-wrap: wrap;
+  padding-block: 8px;
+}
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* The payment notice stays on screen, so a jump to the page stops below it. */
+#page {
+  scroll-margin-top: 64px;
+}
+
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* One short piece of paper alone on the board: errors, missing tickets, loading. */
+.message {
+  flex: none;
+  margin-block: 24px auto;
+  padding-block: 40px 48px;
+}
+
+.message > * {
+  max-width: 760px;
+  margin-inline: 0;
+}
+
+.message p {
+  margin-block: 12px 24px;
+}
+
+@media (min-width: 700px) {
+  .binder {
+    gap: 16px;
+    padding-top: 16px;
+  }
+
+  .paper::before,
+  .paper::after {
+    width: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='250'%3E%3Cellipse cx='34' cy='125' rx='8' ry='9' fill='%23005c00' stroke='%2329211e'/%3E%3Cpath d='M.5 119.5H34v11H.5z' fill='%23f7f7f7' stroke='%2329211e'/%3E%3C/svg%3E");
+    background-size: 44px 250px;
+  }
+
+  .sheet {
+    padding-block: 48px 64px;
+  }
+
+  .strip {
+    font-size: 16px;
+  }
+
+  .strip ul {
+    gap: 28px;
+  }
+
+  .strip--notice {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .paper::before,
+  .paper::after {
+    width: 62px;
+    background-size: 62px 250px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='62' height='250'%3E%3Cellipse cx='53' cy='125' rx='8.5' ry='9.5' fill='%23005c00' stroke='%2329211e'/%3E%3Cpath d='M.5 119.5H53v11H.5z' fill='%23f7f7f7' stroke='%2329211e'/%3E%3C/svg%3E");
+  }
+
+  .paper::before {
+    left: -31px;
+  }
+
+  .paper::after {
+    right: -31px;
+  }
+
+  .strip__tagline {
+    display: block;
+  }
+}
