@@ -1,0 +1,198 @@
+/* Sign-up, then the job book: record on the left, tickets in the middle, stubs on a card at the right. */
+
+.sign-up__promise {
+  margin-top: 16px;
+}
+
+.sign-up__form {
+  gap: 18px;
+}
+
+.job-book {
+  display: grid;
+  gap: 24px;
+}
+
+.job-book__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.job-book__head h1 {
+  overflow-wrap: anywhere;
+}
+
+.job-book h2 {
+  margin-bottom: 8px;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.job-book__panel {
+  display: grid;
+  gap: 24px;
+}
+
+.job-book__record dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 6px;
+  border-top: 1px solid var(--ink);
+}
+
+.job-book__record p {
+  padding-bottom: 12px;
+}
+
+.job-book__record dd {
+  font-weight: 700;
+}
+
+.job-book__empty {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  max-width: 56ch;
+}
+
+.job-book__empty a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.job-book__card {
+  display: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  padding: 11px 10px 9px;
+  border-top: 1px solid var(--ink);
+  text-decoration: none;
+  transition: background-color 150ms var(--ease);
+}
+
+.job-book__tickets li:last-child .row {
+  border-bottom: 1px solid var(--ink);
+}
+
+.row:hover {
+  background: var(--pale);
+  color: var(--ink);
+}
+
+.row__job {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.row__fee {
+  font-weight: 700;
+  text-align: right;
+}
+
+.row__state,
+.row__when,
+.row__money {
+  font-size: 16px;
+  line-height: 21px;
+}
+
+.row__state,
+.row__when,
+.row__money {
+  grid-column: 1 / -1;
+}
+
+.row__stubs {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  margin-block: 4px 2px;
+}
+
+.row__stubs i {
+  height: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+}
+
+.row__stubs [data-status='locked'],
+.row__stubs [data-status$='ing'] {
+  background: var(--mint);
+}
+
+.row__stubs [data-status='returned'] {
+  border: 2px solid var(--orange);
+}
+
+.row__stubs [data-status='paid'] {
+  background: var(--green);
+}
+
+@media (min-width: 800px) {
+  .job-book__panel {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--raised);
+    box-shadow: var(--shadow-card);
+  }
+
+  .row {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .row__job {
+    grid-column: 1 / 3;
+  }
+
+  .row__when {
+    grid-area: 4 / 1;
+  }
+
+  .row__money {
+    grid-area: 4 / 2 / 5 / 4;
+  }
+}
+
+/* The white card runs past the panel's right edge. */
+@media (min-width: 1200px) {
+  .job-book__panel:not([data-empty]) {
+    grid-template-columns: 220px minmax(0, 1fr) 320px;
+    margin-right: 56px;
+  }
+
+  .job-book__card {
+    display: flex;
+    align-self: start;
+    margin-right: -80px;
+  }
+
+  .row[data-picked] {
+    background: var(--card);
+  }
+
+  .row[data-picked]:hover {
+    background: var(--pale);
+  }
+
+  .job-book__card li {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    align-items: center;
+    padding: 9px 0 7px;
+    border-top: 1px solid var(--line);
+    font-size: 16px;
+  }
+}
