@@ -20,7 +20,7 @@ The public site simulates its payments, and every page says so. The video shows 
 
 ## What it does
 
-Laundries and tailors charge extra for a job that is needed fast. Once the customer has paid that extra, nothing stands behind the promise: if the job is late, the customer has to argue for the money back.
+Laundries charge extra for a job that is needed fast. Once the customer has paid that extra, nothing stands behind the promise: if the job is late, the customer has to argue for the money back.
 
 With OnTime, the customer locks the express fee instead of paying it. The fee is split into five stubs. From the ready-by time, one stub goes back to the customer for every late hour, half day or day. When the customer collects the job, the shop is paid the stubs that are left. Nobody files a claim and nobody has to agree. The shop builds an on-time record from how its tickets ended, not from reviews.
 
