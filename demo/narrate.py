@@ -2,7 +2,8 @@
 
     <kokoro venv>/python demo/narrate.py
 
-The words come from the demo script and nowhere else. Output goes to demo/out/record/voice/.
+The words come from the demo script and nowhere else. That script is not part of this repository, so this
+file shows how the voice was made but does not run from a fresh copy. Output goes to demo/out/record/voice/.
 """
 
 import json

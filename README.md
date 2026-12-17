@@ -31,7 +31,7 @@ The normal price of the job never passes through OnTime.
 You need Node.js 22.22 or newer in the 22 line. This runs the whole journey with simulated payments, with no Fiber node and no settings:
 
 ```bash
-git clone TBD-post-build:public-repo-url ontime
+git clone https://github.com/Dotman-Bei/ontime-tickets.git ontime
 cd ontime
 npm ci
 npm run dev

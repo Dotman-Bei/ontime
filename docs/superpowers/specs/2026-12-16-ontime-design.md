@@ -3,10 +3,9 @@
 > **Ready on time, or the express fee comes back.** Express-job tickets for tailors and laundries.
 
 - **Status:** approved by the builder, 2026-12-16
-- **What and why:** [`docs/idea-forge/2026-12-16-ontime-brief.md`](../../idea-forge/2026-12-16-ontime-brief.md).
-  This spec fixes *how it behaves*. Where the two differ, this spec wins, and section 14 lists every
-  difference.
-- **Fiber reference:** [`sponsors/fiber-network.md`](../../resources/2026-12-16-fiber-product-hackathon/sponsors/fiber-network.md)
+- **What and why:** an earlier product brief, which is not part of this repository. This spec fixes *how it
+  behaves*. Where the two differ, this spec wins, and section 14 lists every difference.
+- **Fiber reference:** the [Fiber docs](https://www.fiber.world/docs)
 
 ## 1. Constraints
 
